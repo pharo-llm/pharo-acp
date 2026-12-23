@@ -269,7 +269,8 @@ ACPIntegrationTest >> testStreamingUpdates [
 
 	"Verify updates came during processing, not all at once"
 	self assert: updates size > 1.
-	self assert: endTime > startTime
+	"The Windows clock is coarse: both timestamps can be equal."
+	self assert: endTime >= startTime
 ]
 
 { #category : 'tests - terminal operations' }
